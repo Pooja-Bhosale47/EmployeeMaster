@@ -5,8 +5,9 @@
     "Employee",
     FormMethod.Post,
 
-   new { enctype = "multipart/form-data"  }))
+   new { enctype = "multipart/form-data" }))
 {
+    @Html.HiddenFor(x => x.EmpId)
     <div>
         <div>
             First Name
@@ -57,39 +58,52 @@
             <th>Travel</th>
         </tr>
 
-        <tr>
-            <td>
-                <input type="date"
-                       name="SalaryList[0].FromDate" />
-            </td>
+        @for (int i = 0; i < Model.SalaryList.Count; i++)
+        {
+            <tr>
 
-            <td>
-                <input type="date"
-                       name="SalaryList[0].ToDate" />
-            </td>
+                <td>
+                    <input type="date"
+                           name="SalaryList[@i].FromDate"
+                           value="@(Model.SalaryList[i].FromDate.HasValue ? Model.SalaryList[i].FromDate.Value.ToString("yyyy-MM-dd") : "")"
+                           
+                            />
+                </td>
 
-            <td>
-                <input type="text"
-                       class="basic"
-                       name="SalaryList[0].Basic"
-                       onkeyup="calc(this)" />
-            </td>
+                <td>
+                    <input type="date"
+                           name="SalaryList[@i].ToDate"
+                           value="@(Model.SalaryList[i].FromDate.HasValue ? Model.SalaryList[i].ToDate.Value.ToString("yyyy-MM-dd") : "")"
+                           
+                            />
+                </td>
 
+                <td>
+                    <input type="text"
+                           class="basic"
+                           name="SalaryList[@i].Basic"
+                           value="@Model.SalaryList[i].Basic"
+                           onkeyup="calc(this)" />
+                </td>
 
-            <td>
-                <input type="text"
-                       class="hra"
-                       name="SalaryList[0].HRA"
-                       readonly />
-            </td>
+                <td>
+                    <input type="text"
+                           class="hra"
+                           name="SalaryList[@i].HRA"
+                           value="@Model.SalaryList[i].HRA"
+                           readonly />
+                </td>
 
-            <td>
-                <input type="text"
-                       class="travel"
-                       name="SalaryList[0].Travel"
-                       readonly />
-            </td>
-        </tr>
+                <td>
+                    <input type="text"
+                           class="travel"
+                           name="SalaryList[@i].Travel"
+                           value="@Model.SalaryList[i].Travel"
+                           readonly />
+                </td>
+
+            </tr>
+        }
     </table>
 
     <br />

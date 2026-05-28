@@ -17,7 +17,7 @@ namespace EmployeeMaster.Models
         
         public string Gender { get; set; }
 
-        public DateTime DOB { get; set; }
+        public DateTime? DOB { get; set; }
 
         public HttpPostedFileBase Image {  get; set; }
 
