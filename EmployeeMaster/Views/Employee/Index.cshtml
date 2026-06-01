@@ -31,8 +31,15 @@
 
         <div>
             DOB
-            @Html.TextBoxFor(x => x.DOB,
-            new { type = "date" })
+            @Html.TextBoxFor(
+                x => x.DOB,
+                "{0:yyyy-MM-dd}",
+                new { type = "date" })
+
+
+            @*@Html.TextBoxFor(x => x.DOB,
+            new { type = "date" })*@
+
         </div>
 
         <div>
